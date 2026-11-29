@@ -131,6 +131,22 @@ public class TripRequest {
     return operationZone;
   }
 
+  public BigDecimal getOriginLat() {
+    return originLat;
+  }
+
+  public BigDecimal getOriginLng() {
+    return originLng;
+  }
+
+  public BigDecimal getDestinationLat() {
+    return destinationLat;
+  }
+
+  public BigDecimal getDestinationLng() {
+    return destinationLng;
+  }
+
   public LocalDate getTravelDate() {
     return travelDate;
   }

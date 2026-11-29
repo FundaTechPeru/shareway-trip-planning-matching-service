@@ -161,6 +161,12 @@ class DriverAvailabilityControllerTests {
 				.andExpect(jsonPath("$[0].groupId").value(groupId))
 				.andExpect(jsonPath("$[0].originLabel").isNotEmpty())
 				.andExpect(jsonPath("$[0].destinationLabel").isNotEmpty())
+				.andExpect(jsonPath("$[0].originLat").isNumber())
+				.andExpect(jsonPath("$[0].originLng").isNumber())
+				.andExpect(jsonPath("$[0].destinationLat").isNumber())
+				.andExpect(jsonPath("$[0].destinationLng").isNumber())
+				.andExpect(jsonPath("$[0].travelDate").isNotEmpty())
+				.andExpect(jsonPath("$[0].earliestDeparture").isNotEmpty())
 				.andExpect(jsonPath("$[0].status").value("PROPOSED"));
 
 		mockMvc.perform(get(path)
