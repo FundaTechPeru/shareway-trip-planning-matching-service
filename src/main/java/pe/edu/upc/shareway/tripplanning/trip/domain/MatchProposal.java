@@ -68,6 +68,10 @@ public class MatchProposal {
     return driverAvailability;
   }
 
+  public TripRequest getTripRequest() {
+    return tripRequest;
+  }
+
   public UUID getDriverId() {
     return driverId;
   }

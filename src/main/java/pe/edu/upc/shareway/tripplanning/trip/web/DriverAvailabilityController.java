@@ -80,6 +80,20 @@ public class DriverAvailabilityController {
         .toList());
   }
 
+  @GetMapping("/{driverAvailabilityId}/match-proposals")
+  @RequiresRole(UserRole.DRIVER)
+  @Operation(summary = "List proposals for a driver's trip group",
+      description = "Only the driver who owns the group can read its passenger requests.")
+  @ApiResponse(responseCode = "200", description = "Proposals of this group")
+  @ApiResponse(responseCode = "404", description = "Group not found or owned by another driver")
+  ResponseEntity<List<DriverGroupProposalResponse>> listGroupProposals(
+      @Parameter(hidden = true) AuthenticatedUser user,
+      @PathVariable UUID driverAvailabilityId
+  ) {
+    return ResponseEntity.ok(driverAvailabilityService.listGroupProposals(driverAvailabilityId, user)
+        .stream().map(DriverGroupProposalResponse::from).toList());
+  }
+
   @PostMapping("/{driverAvailabilityId}/accept")
   @RequiresRole(UserRole.DRIVER)
   @Operation(

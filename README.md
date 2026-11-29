@@ -54,6 +54,7 @@ Reglas:
 - `GET` y `POST /api/v1/trip-requests/{tripRequestId}/match-proposals`: solo el pasajero duenio de la solicitud o un `ADMIN`. Para cualquier otro usuario responde `404`.
 - `POST /api/v1/driver-availabilities`: requiere rol `DRIVER`; el conductor es el `sub` del token.
 - `GET /api/v1/driver-availabilities`: el `DRIVER` ve las suyas; el `ADMIN` todas. Otros roles reciben `403`.
+- `GET /api/v1/driver-availabilities/{id}/match-proposals`: solo el `DRIVER` dueño del grupo ve las solicitudes asociadas, con origen, destino, asientos, tarifa estimada, duración y estado. Si el grupo no es suyo, responde `404`.
 - `POST /api/v1/driver-availabilities/{id}/accept` y `/reject`: solo el `DRIVER` duenio. Si no es suya, `404`; si ya no esta `OPEN`, `409`.
 - `passengerId` y `driverId` no forman parte de los cuerpos de entrada. Si un cliente los sigue enviando, se ignoran.
 

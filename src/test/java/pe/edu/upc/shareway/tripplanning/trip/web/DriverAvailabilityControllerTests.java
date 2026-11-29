@@ -147,6 +147,32 @@ class DriverAvailabilityControllerTests {
 	}
 
 	@Test
+	void driverCanSeeOnlyProposalsOfTheirOwnGroup() throws Exception {
+		String groupId = api.createDriverAvailability(DRIVER_ID);
+		String tripId = api.createTripRequest(PASSENGER_ID);
+		generateProposals(tripId);
+		String path = "/api/v1/driver-availabilities/" + groupId + "/match-proposals";
+
+		mockMvc.perform(get(path)
+					.header(HttpHeaders.AUTHORIZATION, TestTokens.bearer(DRIVER_ID, "DRIVER")))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$", hasSize(1)))
+				.andExpect(jsonPath("$[0].requestId").value(tripId))
+				.andExpect(jsonPath("$[0].groupId").value(groupId))
+				.andExpect(jsonPath("$[0].originLabel").isNotEmpty())
+				.andExpect(jsonPath("$[0].destinationLabel").isNotEmpty())
+				.andExpect(jsonPath("$[0].status").value("PROPOSED"));
+
+		mockMvc.perform(get(path)
+					.header(HttpHeaders.AUTHORIZATION, TestTokens.bearer(OTHER_DRIVER_ID, "DRIVER")))
+				.andExpect(status().isNotFound());
+		mockMvc.perform(get(path)
+					.header(HttpHeaders.AUTHORIZATION, TestTokens.bearer(PASSENGER_ID, "PASSENGER")))
+				.andExpect(status().isForbidden());
+		mockMvc.perform(get(path)).andExpect(status().isUnauthorized());
+	}
+
+	@Test
 	void rejectClosesTheGroupAndQueuesGroupRejected() throws Exception {
 		String groupId = api.createDriverAvailability(DRIVER_ID);
 		generateProposals(api.createTripRequest(PASSENGER_ID));

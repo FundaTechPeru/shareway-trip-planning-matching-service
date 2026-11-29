@@ -12,6 +12,7 @@ import pe.edu.upc.shareway.tripplanning.shared.security.AuthenticatedUser;
 import pe.edu.upc.shareway.tripplanning.trip.domain.DriverAvailability;
 import pe.edu.upc.shareway.tripplanning.trip.domain.DriverAvailabilityStatus;
 import pe.edu.upc.shareway.tripplanning.trip.domain.MatchProposalStatus;
+import pe.edu.upc.shareway.tripplanning.trip.domain.MatchProposal;
 import pe.edu.upc.shareway.tripplanning.trip.infrastructure.DriverAvailabilityRepository;
 import pe.edu.upc.shareway.tripplanning.trip.infrastructure.MatchProposalRepository;
 import pe.edu.upc.shareway.tripplanning.trip.web.CreateDriverAvailabilityRequest;
@@ -64,6 +65,15 @@ public class DriverAvailabilityService {
     }
     return driverAvailabilityRepository.findByDriverIdOrderByAvailableDateAscStartTimeAsc(
         requester.id());
+  }
+
+  @Transactional(readOnly = true)
+  public List<MatchProposal> listGroupProposals(UUID groupId, AuthenticatedUser driver) {
+    driverAvailabilityRepository.findById(groupId)
+        .filter(availability -> availability.getDriverId().equals(driver.id()))
+        .orElseThrow(() -> new EntityNotFoundException(
+            "Driver availability not found: " + groupId));
+    return matchProposalRepository.findByDriverAvailabilityIdOrderByCreatedAtDesc(groupId);
   }
 
   /**

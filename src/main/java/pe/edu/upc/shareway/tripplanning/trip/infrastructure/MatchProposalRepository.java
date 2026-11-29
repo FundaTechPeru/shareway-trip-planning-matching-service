@@ -18,6 +18,9 @@ public interface MatchProposalRepository extends JpaRepository<MatchProposal, UU
 
   List<MatchProposal> findByDriverAvailabilityId(UUID driverAvailabilityId);
 
+  @EntityGraph(attributePaths = {"driverAvailability", "tripRequest"})
+  List<MatchProposal> findByDriverAvailabilityIdOrderByCreatedAtDesc(UUID driverAvailabilityId);
+
   @Modifying(flushAutomatically = true, clearAutomatically = true)
   @Query("""
       update MatchProposal proposal
